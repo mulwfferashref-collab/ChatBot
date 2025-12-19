@@ -1,0 +1,290 @@
+@page "/chat"
+@page "/"
+@using ChatBotApp.UI.Models
+@using ChatBotApp.UI.Services
+@inject IChatService ChatService
+@inject ILogger<Chat> Logger
+@inject IJSRuntime JSRuntime
+
+<PageTitle>MuppiBot</PageTitle>
+
+<div class="chat-container">
+    <div class="chat-header">
+        <h1>MuppiBot AI Assistant</h1>
+    </div>
+    
+    <div class="chat-messages" id="messagesContainer">
+        @foreach (var message in messages)
+        {
+            <div class="message @message.Role">
+                <div class="message-content">
+                    @message.Content
+                </div>
+                <div class="message-time">
+                    @message.Timestamp.ToString("HH:mm")
+                </div>
+            </div>
+        }
+        
+        @if (isLoading)
+        {
+            <div class="message assistant">
+                <div class="message-content loading">
+                    <span class="loading-dots">
+                        <span>.</span><span>.</span><span>.</span>
+                    </span>
+                </div>
+            </div>
+        }
+    </div>
+    
+    <div class="chat-input-container">
+        <div class="chat-input-wrapper">
+            <input 
+                type="text" 
+                class="chat-input" 
+                @bind="currentMessage" 
+                @bind:event="oninput"
+                @onkeypress="HandleKeyPress"
+                placeholder="Type your message or use the mic..."
+                disabled="@isLoading" />
+            <button 
+                type="button"
+                class="send-button" 
+                @onclick="SendMessage"
+                disabled="@(isLoading || string.IsNullOrWhiteSpace(currentMessage))">
+                Send
+            </button>
+            <button 
+                type="button"
+                class="mic-button"
+                @onclick="OpenVoiceModal"
+                disabled="@isLoading">
+                🎤
+            </button>
+        </div>
+    </div>
+</div>
+
+@if (showVoiceModal)
+{
+    <div class="voice-modal-backdrop">
+        <div class="voice-modal">
+            <h2>Voice Input</h2>
+            <p>Click <strong>Start</strong>, speak your message, and it will be sent automatically.</p>
+
+            @if (isRecordingVoice)
+            {
+                <div class="voice-status">Listening...</div>
+            }
+
+            <div class="voice-modal-actions">
+                <button type="button" class="voice-start-button" @onclick="StartVoiceRecognitionAndSend" disabled="@isRecordingVoice">
+                    @(isRecordingVoice ? "Listening..." : "Start")
+                </button>
+                <button type="button" class="voice-cancel-button" @onclick="CloseVoiceModal" disabled="@isRecordingVoice">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private const string BotName = "MuppiBot";
+    private const string ChatStorageKey = "muppibot-history";
+
+    private List<ChatMessage> messages = new();
+    private string currentMessage = string.Empty;
+    private bool isLoading = false;
+    private bool showVoiceModal = false;
+    private bool isRecordingVoice = false;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                var storedMessages = await JSRuntime.InvokeAsync<List<ChatMessage>?>("chatStorage.load", ChatStorageKey);
+
+                if (storedMessages != null && storedMessages.Any())
+                {
+                    messages = storedMessages;
+                }
+                else
+                {
+                    messages.Add(new ChatMessage
+                    {
+                        Role = "assistant",
+                        Content = $"Hi, I'm {BotName}. How can I help you today?",
+                        Timestamp = DateTime.Now
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Error loading chat history from local storage");
+
+                messages.Add(new ChatMessage
+                {
+                    Role = "assistant",
+                    Content = $"Hi, I'm {BotName}. How can I help you today?",
+                    Timestamp = DateTime.Now
+                });
+            }
+
+            StateHasChanged();
+        }
+        
+        await ScrollToBottom();
+    }
+
+    private async Task SendMessage()
+    {
+        if (string.IsNullOrWhiteSpace(currentMessage) || isLoading)
+            return;
+
+        var userMessage = currentMessage.Trim();
+        currentMessage = string.Empty;
+        
+        messages.Add(new ChatMessage
+        {
+            Role = "user",
+            Content = userMessage,
+            Timestamp = DateTime.Now
+        });
+
+        await SaveChatHistory();
+
+        isLoading = true;
+        StateHasChanged();
+        await ScrollToBottom();
+
+        try
+        {
+            var response = await ChatService.SendMessageAsync(messages.Select(m => new ChatBotApp.UI.Models.MessageDto
+            {
+                Role = m.Role,
+                Content = m.Content
+            }).ToList());
+
+            messages.Add(new ChatMessage
+            {
+                Role = "assistant",
+                Content = response.Message,
+                Timestamp = DateTime.Now
+            });
+
+            await SaveChatHistory();
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Error sending message");
+            messages.Add(new ChatMessage
+            {
+                Role = "assistant",
+                Content = "Sorry, I encountered an error. Please try again.",
+                Timestamp = DateTime.Now
+            });
+
+            await SaveChatHistory();
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+            await ScrollToBottom();
+        }
+    }
+
+    private async Task HandleKeyPress(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" && !e.ShiftKey)
+        {
+            await SendMessage();
+        }
+    }
+
+    private void OpenVoiceModal()
+    {
+        if (isLoading)
+        {
+            return;
+        }
+
+        showVoiceModal = true;
+    }
+
+    private void CloseVoiceModal()
+    {
+        if (isRecordingVoice)
+        {
+            return;
+        }
+
+        showVoiceModal = false;
+    }
+
+    private async Task StartVoiceRecognitionAndSend()
+    {
+        try
+        {
+            isRecordingVoice = true;
+            StateHasChanged();
+
+            var recognizedText = await JSRuntime.InvokeAsync<string>("voiceRecognition.start");
+
+            if (!string.IsNullOrWhiteSpace(recognizedText))
+            {
+                currentMessage = recognizedText;
+                await SendMessage();
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Voice recognition error");
+
+            messages.Add(new ChatMessage
+            {
+                Role = "assistant",
+                Content = "Sorry, I couldn't understand your voice input. Please try again or type your message.",
+                Timestamp = DateTime.Now
+            });
+
+            StateHasChanged();
+            await SaveChatHistory();
+        }
+        finally
+        {
+            isRecordingVoice = false;
+            showVoiceModal = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task ScrollToBottom()
+    {
+        try
+        {
+            await Task.Delay(100);
+            await JSRuntime.InvokeVoidAsync("scrollToBottom", "messagesContainer");
+        }
+        catch
+        {
+        }
+    }
+
+    private async Task SaveChatHistory()
+    {
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("chatStorage.save", ChatStorageKey, messages);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Error saving chat history to local storage");
+        }
+    }
+}
+

@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "+3W/cu5541YyboDr3xPn1YM9ANIcajM49Dz3YgojvIc=",
+  "Source": "ChatBotApp.Api",
+  "BasePath": "_content/ChatBotApp.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

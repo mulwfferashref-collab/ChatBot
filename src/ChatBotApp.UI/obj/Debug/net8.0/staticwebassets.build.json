@@ -1,0 +1,228 @@
+{
+  "Version": 1,
+  "Hash": "mi/M1RO6y1MKrba1++k6HPYgJdTqIFt6EOSd8v3/XbM=",
+  "Source": "ChatBotApp.UI",
+  "BasePath": "_content/ChatBotApp.UI",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "ChatBotApp.UI\\wwwroot",
+      "Source": "ChatBotApp.UI",
+      "ContentRoot": "C:\\Users\\mulwaffer.k\\Desktop\\interview\\Test Ptoject\\src\\ChatBotApp.UI\\wwwroot\\",
+      "BasePath": "_content/ChatBotApp.UI",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\mulwaffer.k\\Desktop\\interview\\Test Ptoject\\src\\ChatBotApp.UI\\wwwroot\\css\\site.css",
+      "SourceId": "ChatBotApp.UI",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\mulwaffer.k\\Desktop\\interview\\Test Ptoject\\src\\ChatBotApp.UI\\wwwroot\\",
+      "BasePath": "_content/ChatBotApp.UI",
+      "RelativePath": "css/site#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "r9vvn77yrr",
+      "Integrity": "D5PTR5MsiWgbxooxz7POaYLOjI8DoB76Bhl3ic2xVpU=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\site.css"
+    },
+    {
+      "Identity": "C:\\Users\\mulwaffer.k\\Desktop\\interview\\Test Ptoject\\src\\ChatBotApp.UI\\wwwroot\\js\\site.js",
+      "SourceId": "ChatBotApp.UI",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\mulwaffer.k\\Desktop\\interview\\Test Ptoject\\src\\ChatBotApp.UI\\wwwroot\\",
+      "BasePath": "_content/ChatBotApp.UI",
+      "RelativePath": "js/site#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "zmpvszeatg",
+      "Integrity": "dQRpg4KEbOXhiHYbeGxq1dN6hQ02Z/cCSy2DtQvz8IU=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\site.js"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "css/site.css",
+      "AssetFile": "C:\\Users\\mulwaffer.k\\Desktop\\interview\\Test Ptoject\\src\\ChatBotApp.UI\\wwwroot\\css\\site.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "7177"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"D5PTR5MsiWgbxooxz7POaYLOjI8DoB76Bhl3ic2xVpU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 18 Dec 2025 11:06:50 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-D5PTR5MsiWgbxooxz7POaYLOjI8DoB76Bhl3ic2xVpU="
+        }
+      ]
+    },
+    {
+      "Route": "css/site.r9vvn77yrr.css",
+      "AssetFile": "C:\\Users\\mulwaffer.k\\Desktop\\interview\\Test Ptoject\\src\\ChatBotApp.UI\\wwwroot\\css\\site.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "7177"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"D5PTR5MsiWgbxooxz7POaYLOjI8DoB76Bhl3ic2xVpU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 18 Dec 2025 11:06:50 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "r9vvn77yrr"
+        },
+        {
+          "Name": "label",
+          "Value": "css/site.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-D5PTR5MsiWgbxooxz7POaYLOjI8DoB76Bhl3ic2xVpU="
+        }
+      ]
+    },
+    {
+      "Route": "js/site.js",
+      "AssetFile": "C:\\Users\\mulwaffer.k\\Desktop\\interview\\Test Ptoject\\src\\ChatBotApp.UI\\wwwroot\\js\\site.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2033"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"dQRpg4KEbOXhiHYbeGxq1dN6hQ02Z/cCSy2DtQvz8IU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 18 Dec 2025 11:13:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-dQRpg4KEbOXhiHYbeGxq1dN6hQ02Z/cCSy2DtQvz8IU="
+        }
+      ]
+    },
+    {
+      "Route": "js/site.zmpvszeatg.js",
+      "AssetFile": "C:\\Users\\mulwaffer.k\\Desktop\\interview\\Test Ptoject\\src\\ChatBotApp.UI\\wwwroot\\js\\site.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2033"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"dQRpg4KEbOXhiHYbeGxq1dN6hQ02Z/cCSy2DtQvz8IU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 18 Dec 2025 11:13:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "zmpvszeatg"
+        },
+        {
+          "Name": "label",
+          "Value": "js/site.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-dQRpg4KEbOXhiHYbeGxq1dN6hQ02Z/cCSy2DtQvz8IU="
+        }
+      ]
+    }
+  ]
+}

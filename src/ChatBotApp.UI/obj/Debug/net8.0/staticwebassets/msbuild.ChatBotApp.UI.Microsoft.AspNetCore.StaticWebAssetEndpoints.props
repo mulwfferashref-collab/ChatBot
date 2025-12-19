@@ -1,0 +1,28 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/ChatBotApp.UI/css/site.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-D5PTR5MsiWgbxooxz7POaYLOjI8DoB76Bhl3ic2xVpU="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"7177"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022D5PTR5MsiWgbxooxz7POaYLOjI8DoB76Bhl3ic2xVpU=\u0022"},{"Name":"Last-Modified","Value":"Thu, 18 Dec 2025 11:06:50 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/ChatBotApp.UI/css/site.r9vvn77yrr.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"r9vvn77yrr"},{"Name":"integrity","Value":"sha256-D5PTR5MsiWgbxooxz7POaYLOjI8DoB76Bhl3ic2xVpU="},{"Name":"label","Value":"_content/ChatBotApp.UI/css/site.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"7177"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022D5PTR5MsiWgbxooxz7POaYLOjI8DoB76Bhl3ic2xVpU=\u0022"},{"Name":"Last-Modified","Value":"Thu, 18 Dec 2025 11:06:50 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/ChatBotApp.UI/js/site.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\site.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-dQRpg4KEbOXhiHYbeGxq1dN6hQ02Z/cCSy2DtQvz8IU="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"2033"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022dQRpg4KEbOXhiHYbeGxq1dN6hQ02Z/cCSy2DtQvz8IU=\u0022"},{"Name":"Last-Modified","Value":"Thu, 18 Dec 2025 11:13:10 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/ChatBotApp.UI/js/site.zmpvszeatg.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\site.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"zmpvszeatg"},{"Name":"integrity","Value":"sha256-dQRpg4KEbOXhiHYbeGxq1dN6hQ02Z/cCSy2DtQvz8IU="},{"Name":"label","Value":"_content/ChatBotApp.UI/js/site.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"2033"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022dQRpg4KEbOXhiHYbeGxq1dN6hQ02Z/cCSy2DtQvz8IU=\u0022"},{"Name":"Last-Modified","Value":"Thu, 18 Dec 2025 11:13:10 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>
